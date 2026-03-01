@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold: #d4af37;
+  --gold-bright: #e6c84a;
+  --white: #f0ede6;
+  --white-dim: rgba(240, 237, 230, 0.5);
+  --white-faint: rgba(212, 175, 55, 0.15);
+  --white-ghost: rgba(255, 255, 255, 0.03);
+}
+
+body {
+  font-family: 'DM Mono', monospace;
+  color: var(--white);
+  min-height: 100vh;
+}
+
+/* Fundo escuro fixo com detalhes dourados */
+.app {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #0a0a0a;
+}
+
+/* ── Header ── */
+.header {
+  width: 100%;
+  max-width: 640px;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.app-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.4rem;
+  line-height: 1.1;
+  color: #f0ede6;
+  font-style: italic;
+  margin-bottom: 1.0rem;
+}
+
+.app-title em {
+  font-style: normal;
+  color: #d4af37;
+}
+
+/* ── Search Bar ── */
+.search-bar {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-input {
+  flex: 1;
+  background: var(--white-ghost);
+  border: 1px solid var(--white-faint);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 1rem;
+  padding: 0.85rem 1.2rem;
+  outline: none;
+  border-radius: 4px;
+  transition: border-color 0.2s;
+  backdrop-filter: blur(8px);
+}
+
+.search-input::placeholder {
+  color: var(--white-dim);
+}
+
+.search-input:focus {
+  border-color: rgba(255,255,255,0.4);
+}
+
+.btn {
+  background: var(--gold);
+  border: 1px solid var(--white-faint);
+  color: black;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.85rem 1.2rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--gold-bright);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-location {
+  font-size: 1.1rem;
+  padding: 0.85rem 1rem;
+}
+
+/* ── Card principal ── */
+.weather-card {
+  width: 100%;
+  max-width: 640px;
+  background: var(--white-ghost);
+  border: 1px solid var(--white-faint);
+  border-radius: 8px;
+  padding: 2.5rem;
+  backdrop-filter: blur(16px);
+  animation: fadeUp 0.5s ease;
+  margin-bottom: 1rem;
+}
+
+/* Linha dourada no topo do card */
+.weather-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6), transparent);
+}
+
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.city-name {
+  font-size: 2.0rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.weather-desc {
+  font-size: 1rem;
+  color: var(--white-dim);
+  text-transform: capitalize;
+  margin-bottom: 2rem;
+}
+
+.temp-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.temp-main {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.temp-feels {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.5rem;
+}
+
+.temp-feels-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+}
+
+.temp-feels-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.4rem;
+}
+
+.weather-emoji {
+  font-size: 3.0rem;
+  margin-left: auto;
+  line-height: 1;
+}
+
+/* ── Previsão dos próximos dias ── */
+.forecast-title {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-bottom: 1rem;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+.forecast-day {
+  background: var(--white-ghost);
+  border: 1px solid var(--white-faint);
+  border-radius: 6px;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.forecast-date {
+  font-size: 0.6rem;
+  color: var(--white-dim);
+  text-transform: capitalize;
+}
+
+.forecast-emoji {
+  font-size: 1.4rem;
+}
+
+.forecast-temp {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.forecast-feels {
+  font-size: 0.6rem;
+  color: var(--white-dim);
+}
+
+/* ── Estados ── */
+.error-msg {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+  color: #ff8080;
+  font-size: 0.85rem;
+  padding: 1rem;
+  background: rgba(255,80,80,0.1);
+  border: 1px solid rgba(255,80,80,0.2);
+  border-radius: 4px;
+  animation: fadeUp 0.3s ease;
+}
+
+.loading {
+  color: var(--white-dim);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.placeholder {
+  color: var(--white-dim);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 3rem;
+  letter-spacing: 0.05em;
+}
+
+/* ── Responsivo ── */
+@media (max-width: 480px) {
+  .city-name { font-size: 2rem; }
+  .temp-main { font-size: 3.5rem; }
+  .forecast-grid { grid-template-columns: repeat(3, 1fr); }
+  .weather-card { padding: 1.5rem; }
+}
