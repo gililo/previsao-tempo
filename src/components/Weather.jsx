@@ -96,8 +96,6 @@ export default function Weather() {
     if (e.key === "Enter") handleSearch();
   };
 
-  // Pega o código do clima para definir o gradiente de fundo
-  const weatherCode = current?.weather?.[0]?.id;
   const emoji = getWeatherEmoji(current?.weather?.[0]?.icon);
 
   return (
